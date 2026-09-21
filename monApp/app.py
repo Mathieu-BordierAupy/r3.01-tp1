@@ -1,7 +1,7 @@
 from flask import Flask
-from flask_sqlachemy import SQLAchemy
+from flask_sqlalchemy import SQLAlchemy
 
-db = SQLAchemy()
+db = SQLAlchemy()
 app = Flask(__name__)
 
 app.config.from_object("config")
