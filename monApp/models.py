@@ -71,8 +71,8 @@ class Livre(db.Model):
         self.Img = Img
 
     def __repr__(self):
-        return "<%s (%d) %f %s %s %s>" % (
-            self.__classname__,
+        return "<%s (%d) %.2f %s %s %s>" % (
+            type(self).__name__,
             self.idL,
             self.Prix,
             self.Titre,
