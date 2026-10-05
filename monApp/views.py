@@ -1,5 +1,7 @@
 from flask import render_template, request
 
+from monApp.models import Auteur, Livre
+
 from .app import app
 
 
@@ -25,6 +27,22 @@ def about():
 @app.route("/contact")
 def contact():
     return render_template("contact.html", title="Contact")
+
+
+@app.route("/auteurs/")
+def getAuteurs():
+    lesAuteurs = Auteur.query.all()
+    return render_template(
+        "auteurs_list.html", title="R3.01 Dev Web avec Flask", auteurs=lesAuteurs
+    )
+
+
+@app.route("/livres/")
+def getLivres():
+    lesLivres = Livre.query.all()
+    return render_template(
+        "livres_list.html", title="R3.01 Dev Web avec Flask", auteurs=lesLivres
+    )
 
 
 if __name__ == "__main__":
