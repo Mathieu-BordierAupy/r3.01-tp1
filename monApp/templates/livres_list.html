@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block main %}
+  <h1>Liste des livres</h1>
+  <p>Nombre de livres: {{ livres|length }}</p>
+  {% if livres|length == 0 %}
+    <p>Aucun livre trouvé.</p>
+  {% endif %}
+  <table class="table table-striped table-bordered table-hover">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Prix</th>
+        <th>Url</th>
+        <th>Première de Couverture</th>
+        <th>Auteur</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for livre in livres %}
+      <tr>
+        <td>{{ livre.idL }}</td>
+        <td>{{ livre.Prix }} €</td>
+        <td>{{ livre.Titre }}</td>
+        <td><a href="{{ livre.Url }}">{{ livre.Url }}</a></td>
+        <td><img src="{{ url_for('static', filename='images/' ~ livre.Img) }}" alt="{{ livre.Img }}"></td>
+        <td>{{ livre.auteur.Nom }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+      
+  </table>
+{% endblock %}

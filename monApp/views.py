@@ -41,7 +41,7 @@ def getAuteurs():
 def getLivres():
     lesLivres = Livre.query.all()
     return render_template(
-        "livres_list.html", title="R3.01 Dev Web avec Flask", auteurs=lesLivres
+        "livres_list.html", title="R3.01 Dev Web avec Flask", livres=lesLivres
     )
 
 
