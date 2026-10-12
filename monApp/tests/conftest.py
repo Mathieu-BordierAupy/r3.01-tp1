@@ -1,11 +1,11 @@
 import pytest
 
-from monApp import app
+from monApp import create_app
 
 
 @pytest.fixture
 def testapp():
-    return app
+    return create_app()
 
 @pytest.fixture
 def client(testapp):
