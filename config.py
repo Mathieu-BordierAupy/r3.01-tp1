@@ -3,10 +3,22 @@ import os
 from dotenv import dotenv_values
 
 basedir = os.path.abspath(os.path.dirname(__file__))
-config = dotenv_values(".env")
+env = dotenv_values(".env")
 
-SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(basedir, 'monApp.db')}"
 
-SECRET_KEY = config["SECRET_KEY"]
+class Config:
+    SECRET_KEY = env["SECRET_KEY"]
+    ABOUT = "A propos de ce projet"
+    CONTACT = "Contactez-nous"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    BOOTSTRAP_SERVE_LOCAL = True
 
-ABOUT = "A propos de ce projet!"
+
+class ProductionConfig(Config):
+    SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(basedir, "monApp.db")
+
+
+class TestingConfig(Config):
+    TESTING = True
+    WTF_CSRF_ENABLED = False
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
