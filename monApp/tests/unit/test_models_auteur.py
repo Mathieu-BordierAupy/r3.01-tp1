@@ -23,4 +23,4 @@ def test_auteur_idA():
 def test_toString():
     auteur = Auteur("Test Affichage")
     auteur.set_idA(2)
-    assert auteur.__repr__() == "<Auteur (2) Test Affichage>"
+    assert repr(auteur) == "<Auteur (2) Test Affichage>"

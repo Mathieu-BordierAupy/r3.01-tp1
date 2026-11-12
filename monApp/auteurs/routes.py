@@ -1,5 +1,3 @@
-from turtle import update
-
 from flask import redirect, render_template, url_for
 
 from monApp.app import db
@@ -44,6 +42,8 @@ def saveAuteur():
     updatedAuteur = None
     unForm = FormAuteur()
     # recherche de l'auteur à modifier
+    if unForm.idA.data is None:
+        return "Auteur not found", 404
     idA = int(unForm.idA.data)
     updatedAuteur = db.session.get(Auteur, idA)
     if updatedAuteur is None:

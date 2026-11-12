@@ -34,6 +34,10 @@ def test_updateauteurs(client: FlaskClient):
 
 
 def test_saveauteurs(client: FlaskClient):
+    response = client.post("/auteur/save/", data={"Nom": "Cricri"})
+    assert response.status_code == 404
+    assert b"Auteur not found" in response.data
+
     response = client.post("/auteur/save/", data={"idA": 1, "Nom": "Cricri"})
     assert response.status_code == 302
 
