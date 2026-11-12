@@ -52,7 +52,7 @@ def saveAuteur():
     if unForm.validate_on_submit():
         updatedAuteur.Nom = unForm.Nom.data
         db.session.commit()
-        return redirect(url_for("auteurs.getAuteurs", idA=updatedAuteur.idA))
+        return redirect(url_for("auteurs.viewAuteur", idA=updatedAuteur.idA))
     return render_template(
         "auteur_update.html", selectedAuteur=updatedAuteur, updateForm=unForm
     )

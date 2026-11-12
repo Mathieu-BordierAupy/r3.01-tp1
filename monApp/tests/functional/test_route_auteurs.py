@@ -33,18 +33,33 @@ def test_updateauteurs(client: FlaskClient):
     assert b"Auteur not found" in response.data
 
 
-def test_saveauteurs(client: FlaskClient):
+def test_saveauteurs(testapp, client: FlaskClient):
     response = client.post("/auteur/save/", data={"Nom": "Cricri"})
     assert response.status_code == 404
     assert b"Auteur not found" in response.data
 
-    response = client.post("/auteur/save/", data={"idA": 1, "Nom": "Cricri"})
-    assert response.status_code == 302
-
-    auteur: Auteur | None = db.session.get(Auteur, 1)
-    assert auteur is not None
-    assert auteur.Nom == "Cricri"
-
     response = client.post("/auteur/save/", data={"idA": 0, "Nom": "Cricri"})
     assert response.status_code == 404
     assert b"Auteur not found" in response.data
+
+    with testapp.app_context():
+        auteur = Auteur(Nom="Ancien Nom")
+        db.session.add(auteur)
+        db.session.commit()
+        idA = auteur.idA
+
+        nbA = Auteur.query.count()
+        assert nbA == 2
+
+        response = client.post(
+            "/auteur/save/",
+            data={"idA": idA, "Nom": "Alexandre Dumas"},
+            follow_redirects=True,
+        )
+        assert response.status_code == 200
+        assert f"/auteurs/{idA}/" in response.request.path
+        assert b"Alexandre Dumas" in response.data
+
+        auteur: Auteur | None = db.session.get(Auteur, idA)
+        assert auteur is not None
+        assert auteur.Nom == "Alexandre Dumas"
