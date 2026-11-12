@@ -7,5 +7,5 @@ from monApp.models import Auteur
 
 
 class FormAuteur(FlaskForm):
-    idA = HiddenField("idL")
+    idA = HiddenField("idA")
     Nom = StringField("Nom", validators=[DataRequired()])

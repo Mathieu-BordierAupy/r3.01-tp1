@@ -1,3 +1,5 @@
+from turtle import update
+
 from flask import redirect, render_template, url_for
 
 from monApp.app import db
@@ -11,20 +13,23 @@ title_base = "R3.01 Dev Web avec Flask"
 
 @auteurs_bp.route("/auteurs/")
 def getAuteurs():
-    lesAuteurs = Auteur.query.all()
+    lesAuteurs = db.session.query(Auteur).all()
     return render_template("auteurs_list.html", title=title_base, auteurs=lesAuteurs)
 
 
 @auteurs_bp.route("/auteurs/<int:idA>/")
 def viewAuteur(idA: int):
-    unAuteur = Auteur.query.get_or_404(idA)
+    unAuteur = db.session.get(Auteur, idA)
+    if unAuteur is None:
+        return "Auteur not found", 404
+
     unForm = FormAuteur(idA=unAuteur.idA, Nom=unAuteur.Nom)
     return render_template("auteur_view.html", selectedAuteur=unAuteur, viewForm=unForm)
 
 
 @auteurs_bp.route("/auteurs/<int:idA>/update/")
 def updateAuteur(idA: int):
-    unAuteur = Auteur.query.get(idA)  # db.session.get(Auteur, idA)
+    unAuteur = db.session.get(Auteur, idA)  # db.session.get(Auteur, idA)
     if unAuteur is None:
         return "Auteur not found", 418
 
@@ -40,7 +45,9 @@ def saveAuteur():
     unForm = FormAuteur()
     # recherche de l'auteur à modifier
     idA = int(unForm.idA.data)
-    updatedAuteur = Auteur.query.get_or_404(idA)
+    updatedAuteur = db.session.get(Auteur, idA)
+    if updatedAuteur is None:
+        return "Auteur not found", 404
     # si les données saisies sont valides pour la mise à jour
     if unForm.validate_on_submit():
         updatedAuteur.Nom = unForm.Nom.data
